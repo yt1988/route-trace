@@ -24,7 +24,7 @@ html[data-theme="dark"] .ms-share{color-scheme:dark}
 .ms-share-b{height:38px;padding:0 14px;border:1px solid var(--line,#8884);border-radius:8px;background:transparent;color:inherit;font:inherit;font-weight:550;cursor:pointer;white-space:nowrap}
 .ms-share-b:hover:not(:disabled){border-color:var(--ink,#2563eb)}
 .ms-share-b:disabled{opacity:.5;cursor:default}
-.ms-share-b.pri{border-color:var(--ink,#2563eb);background:var(--ink,#2563eb);color:#fff}
+.ms-share-b.pri{border-color:var(--ink,#2563eb);background:var(--ink,#2563eb);color:var(--ink-fg,#fff)}
 .ms-share-b:focus-visible,.ms-share-x:focus-visible,.ms-share-chk input:focus-visible{outline:2px solid var(--ink,#2563eb);outline-offset:2px}
 .ms-share-chk{display:flex;align-items:flex-start;gap:8px;margin-top:14px;cursor:pointer}
 .ms-share-chk input{flex:none;margin:3px 0 0;accent-color:var(--ink,#2563eb)}
@@ -40,11 +40,12 @@ html[data-theme="dark"] .ms-share{color-scheme:dark}
   border:1px solid var(--line,#8884);border:1px solid color-mix(in srgb,var(--ink,#2563eb) 42%,var(--line,#8884));border-radius:12px;background:var(--bg,#fff);background:color-mix(in srgb,var(--ink,#2563eb) 10%,var(--bg,#fff));
   color:var(--fg,#111);font:14px/1.5 Geist,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
 .ms-recv-t{flex:1 1 220px;min-width:0}
-.ms-recv-b{flex:none;display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 18px;border:0;border-radius:8px;background:var(--ink,#2563eb);color:#fff;
-  font:inherit;font-weight:650;text-decoration:none;cursor:pointer}
+.ms-recv-b{flex:none;display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 18px;border:0;border-radius:8px;background:var(--ink,#2563eb);color:var(--ink-fg,#fff);
+  font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
 .ms-recv-b:hover{filter:brightness(1.08)}
 .ms-recv-b:focus-visible{outline:2px solid var(--ink,#2563eb);outline-offset:2px}
-@media (max-width:520px){.ms-recv{flex-direction:column;align-items:stretch;gap:10px}.ms-recv-b{width:100%;height:44px}}
+.ms-recv:focus{outline:none}
+@media (max-width:520px){.ms-recv{flex-direction:column;align-items:stretch;gap:10px}.ms-recv-t{flex:0 0 auto}.ms-recv-b{width:100%;height:44px}}
 
 /* the dialog in a browser without <dialog>.showModal: a fixed layer over a shade (share.js openDlg). The z-index has
    to clear the shell bar's 1000 (#172 audit P3), and `vh` is the fallback for browsers without `dvh` (P6). */

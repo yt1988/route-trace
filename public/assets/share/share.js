@@ -402,11 +402,12 @@ export function received(o) {
   const el = document.createElement("div");
   el.className = "ms-recv"; el.setAttribute("role", "note"); el.lang = lang;
   const date = new Date(o.ts || Date.now()).toLocaleDateString(lang);
-  const say = document.createElement("span"); say.className = "ms-recv-t"; say.textContent = r.recv.replace("{date}", date);
+  const say = document.createElement("span"); say.className = "ms-recv-t"; say.setAttribute("aria-live", "polite"); say.textContent = r.recv.replace("{date}", date);
   const btn = document.createElement("button"); btn.type = "button"; btn.className = "ms-recv-b"; btn.textContent = r.test;
-  let tested = false;
+  let tested = false, startedByButton = false;
   const test = () => { if (!tested) { tested = true; ev("test", lang); } };
-  btn.onclick = () => { test(); btn.remove(); if (o.test) o.test(); };
+  el.tabIndex = -1;
+  btn.onclick = () => { test(); startedByButton = true; btn.remove(); el.focus({ preventScroll: true }); if (o.test) o.test(); };
   el.append(say, btn);
   if (o.at && o.at.parentNode) o.at.parentNode.insertBefore(el, o.at); else document.body.prepend(el);
   ev("view", lang);
@@ -418,6 +419,7 @@ export function received(o) {
       const a = document.createElement("a"); a.className = "ms-recv-b"; a.href = url; a.textContent = r.cmp;
       a.onclick = () => ev("compare", lang);
       { const old = el.querySelector(".ms-recv-b"); if (old) old.remove(); } el.append(a);
+      if (startedByButton && (!document.activeElement || document.activeElement === document.body || document.activeElement === el)) a.focus({ preventScroll: true });
     },
     remove() { test(); el.remove(); },
   };
