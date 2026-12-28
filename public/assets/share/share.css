@@ -36,13 +36,15 @@ html[data-theme="dark"] .ms-share{color-scheme:dark}
   .ms-share-chk input{width:20px;height:20px;margin-top:1px}.ms-recv-b{height:44px}}
 .ms-share-phone .ms-share-acts [data-a="more"]{flex:1 1 100%;order:-1}
 /* the banner above a shared result (received()) */
-.ms-recv{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:0 0 14px;padding:10px 14px;
-  border:1px solid var(--line,#8884);border:1px solid color-mix(in srgb,var(--ink,#2563eb) 35%,var(--line,#8884));border-radius:12px;background:var(--bg,#fff);background:color-mix(in srgb,var(--ink,#2563eb) 8%,var(--bg,#fff));
-  color:var(--fg,#111);font:14px/1.45 Geist,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
-.ms-recv-b{flex:none;display:inline-flex;align-items:center;height:34px;padding:0 14px;border:0;border-radius:8px;background:var(--ink,#2563eb);color:#fff;
-  font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.ms-recv{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:0 0 16px;padding:12px 14px;
+  border:1px solid var(--line,#8884);border:1px solid color-mix(in srgb,var(--ink,#2563eb) 42%,var(--line,#8884));border-radius:12px;background:var(--bg,#fff);background:color-mix(in srgb,var(--ink,#2563eb) 10%,var(--bg,#fff));
+  color:var(--fg,#111);font:14px/1.5 Geist,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.ms-recv-t{flex:1 1 220px;min-width:0}
+.ms-recv-b{flex:none;display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 18px;border:0;border-radius:8px;background:var(--ink,#2563eb);color:#fff;
+  font:inherit;font-weight:650;text-decoration:none;cursor:pointer}
 .ms-recv-b:hover{filter:brightness(1.08)}
 .ms-recv-b:focus-visible{outline:2px solid var(--ink,#2563eb);outline-offset:2px}
+@media (max-width:520px){.ms-recv{flex-direction:column;align-items:stretch;gap:10px}.ms-recv-b{width:100%;height:44px}}
 
 /* the dialog in a browser without <dialog>.showModal: a fixed layer over a shade (share.js openDlg). The z-index has
    to clear the shell bar's 1000 (#172 audit P3), and `vh` is the fallback for browsers without `dvh` (P6). */
